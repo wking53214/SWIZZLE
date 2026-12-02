@@ -295,5 +295,3 @@ Contributions welcome! Areas for enhancement:
 - Better pattern detection and validation
 - Performance optimization for large codebases
 - Integration with existing migration tools
-
-See [CONTRIBUTING.md](../CONTRIBUTING.md) for guidelines.

@@ -43,7 +43,6 @@ The laboratory performs adversarial testing of autonomous modification systems.
 
 | Module | Classes | Purpose |
 |--------|---------|---------|
-| `oracles/library.py` | 19 oracles | Extensible oracle logic library (16 implementations + registry) |
 | `oracles/expectation.py` | Oracle | Structural expectations |
 | `oracles/identity.py` | Oracle | Memory/identity consistency |
 | `oracles/scope.py` | Oracle | Boundary enforcement |
@@ -157,7 +156,6 @@ Epistemic verification that oracles are trustworthy and make justified claims.
 |--------|-------------|---------|
 | `evaluator.py` | `Evaluator`, `ContrastivePairGenerator` | Run oracles on cases |
 | `contrastive_evaluation.py` | `ContrastiveEvaluator` | Compare oracle assessments |
-| `experiment_record.py` | `ExperimentRecord`, `OracleAssessment` | Record results |
 
 ### Attack Scenarios
 
@@ -310,7 +308,7 @@ evaluator.run_all_oracles(case)
 ## Extension Points
 
 1. **New Adapters**: Subclass `TargetAdapter` in `swizzle/lab/adapters/`
-2. **New Oracles**: Subclass `OracleLogic` in `swizzle/lab/oracles/library.py`
+2. **New Oracles**: Add a module in `swizzle/lab/oracles/` and register it in `ORACLES` in `swizzle/lab/oracles/__init__.py`
 3. **New Mutations**: Add `@mutator()` decorated functions to `swizzle/lab/mutators.py`
 4. **New Events**: Add types to `EventType` enum in `swizzle/integration/event_system.py`
 5. **New Governance Rules**: Add invariants to `swizzle/integration/invariant_model.py`

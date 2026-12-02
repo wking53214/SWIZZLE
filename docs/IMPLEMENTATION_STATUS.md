@@ -85,10 +85,9 @@ read-only corpus (opening it no longer creates `./corpus`).
 - `swizzle.integration` (decision engine, event system, trend analyzer, ...) is
   tested but has never been driven by a live Ghost over time. Its "ML"
   predictor is a frequency count (`frequency_predictor.py`).
-- `swizzle.lab.oracles.library` holds sixteen further oracle classes that are
-  not registered in `ORACLES` and need evidence that carries a `metadata` store
-  and an `observation`, which the attack runner's `Evidence` does not. They are
-  exercised by their own tests only.
+- `swizzle.lab.oracles.library`, sixteen further oracle classes that were never
+  registered in `ORACLES` and that nothing imported, was removed on 2026-12-01.
+  It is kept in Graveyard at `SWIZZLE/2026-12-01-unregistered-oracle-library/`.
 - Ground truth is SWIZZLE's own judgement about prose; the limitations listed at
   the end of this document still stand.
 
