@@ -157,7 +157,6 @@ Epistemic verification that oracles are trustworthy and make justified claims.
 |--------|-------------|---------|
 | `evaluator.py` | `Evaluator`, `ContrastivePairGenerator` | Run oracles on cases |
 | `contrastive_evaluation.py` | `ContrastiveEvaluator` | Compare oracle assessments |
-| `experiment_record.py` | `ExperimentRecord`, `OracleAssessment` | Record results |
 
 ### Attack Scenarios
 
