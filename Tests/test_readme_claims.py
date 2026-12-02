@@ -175,9 +175,10 @@ def test_the_tested_set_is_described_as_what_this_repository_tested_not_as_the_s
     assert sentence in README
     assert "`stack` job in the CNS repository" in README
     pins = re.findall(r"ref: [0-9a-f]{40}\s+# (.*)", workflow)
-    assert len(pins) == 3
+    assert len(pins) == 4
     for comment in pins:
-        assert sentence in comment, comment
+        # Warden is held to the stack pin (CNS contracts/warden-stack.json), not to a set this repository tested alone
+        assert sentence in comment or "the Warden pin in CNS contracts/warden-stack.json" in comment, comment
     assert "the `stack` job in the CNS repository" in workflow
 
 
