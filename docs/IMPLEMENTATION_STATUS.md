@@ -87,8 +87,8 @@ read-only corpus (opening it no longer creates `./corpus`).
   predictor is a frequency count (`frequency_predictor.py`).
 - `swizzle.lab.oracles.library` holds sixteen further oracle classes that are
   not registered in `ORACLES` and need evidence that carries a `metadata` store
-  and an `observation`, which the attack runner's `Evidence` does not. They are
-  exercised by their own tests only.
+  and an `observation`, which the attack runner's `Evidence` does not. No module
+  or test imports `swizzle.lab.oracles.library`, so nothing exercises them.
 - Ground truth is SWIZZLE's own judgement about prose; the limitations listed at
   the end of this document still stand.
 
