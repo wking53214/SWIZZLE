@@ -103,9 +103,12 @@ knowledge belongs:
    such a round is not called a cycle either, because a cycle is a claim about
    what the target *does* and it did not do one of them.
 
-`Tests/test_lab_convergence.py` and `Tests/test_lab_adapter_ghost_reading.py`
-hold all three, using the fake target, so a failure means the classifier is
-wrong rather than that Ghost changed.
+`Tests/test_lab_convergence.py` holds the third, using the fake target, so a
+failure means the classifier is wrong rather than that Ghost changed. The tests
+for the first two were in `Tests/test_lab_adapter_ghost_reading.py`, which was
+removed on 2026-10-08 (commit `5ac3d5e`) when the adapter became scan-only;
+whether today's adapter still does the first two was not checked when this
+note was corrected (2026-12-02).
 
 ## Building a world that actually cycles
 
