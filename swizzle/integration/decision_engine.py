@@ -1,10 +1,11 @@
 """Autonomous decision engine for inter-tool integration.
 
-Makes low-risk decisions automatically based on event confidence and severity.
-Routes high-risk decisions to human review.
+Classifies decisions by event confidence and severity. By default nothing is applied without a human:
+every decision waits in `pending_review` until `approve_decision` names a reviewer. A caller may opt in to
+automatic application with `DecisionPolicy(allow_auto_apply=True)`.
 
 Risk Matrix:
-- Low Risk: High confidence FP patterns, minor oracle updates (auto-apply)
+- Low Risk: High confidence FP patterns, minor oracle updates (auto-apply only when opted in)
 - Medium Risk: Architecture violations, performance regressions (review required)
 - High Risk: Critical violations, consensus reversals (escalate)
 """
@@ -34,7 +35,7 @@ class DecisionType(str, Enum):
 
 class RiskLevel(str, Enum):
     """Risk level of a decision."""
-    LOW = "low"  # Auto-apply safe
+    LOW = "low"  # Auto-apply only when the policy opts in
     MEDIUM = "medium"  # Review recommended
     HIGH = "high"  # Escalate always
     CRITICAL = "critical"  # Block until resolved
@@ -89,7 +90,10 @@ class AutomatedDecision:
 class DecisionPolicy:
     """Policy that determines auto-approval thresholds."""
 
-    def __init__(self):
+    def __init__(self, allow_auto_apply: bool = False):
+        # Off by default: an automatic decision that adds a false-positive filter or suppresses a finding
+        # would change what the tool reports with no human in the loop.
+        self.allow_auto_apply = allow_auto_apply
         # Minimum confidence to auto-apply by risk level
         self.auto_apply_thresholds: Dict[RiskLevel, float] = {
             RiskLevel.LOW: 0.85,  # 85% confidence needed for low-risk auto-apply
@@ -119,7 +123,9 @@ class DecisionPolicy:
         risk_level: RiskLevel,
         confidence: float,
     ) -> bool:
-        """Determine if decision should be auto-approved."""
+        """Determine if decision should be auto-approved. Never, unless the policy opted in."""
+        if not self.allow_auto_apply:
+            return False
         # Check if type is auto-approvable at this risk level
         if decision_type not in self.auto_approvable_types.get(risk_level, []):
             return False
@@ -465,7 +471,8 @@ class DecisionEngine:
 
     def pending_review(self) -> List[AutomatedDecision]:
         """Get decisions pending human review."""
-        return [d for d in self.decision_log if not d.approved and d.risk_level != RiskLevel.LOW]
+        return [d for d in self.decision_log
+                if not d.approved and (d.risk_level != RiskLevel.LOW or not self.policy.allow_auto_apply)]
 
     def get_decisions_by_type(self, decision_type: DecisionType) -> List[AutomatedDecision]:
         """Get all decisions of a specific type."""

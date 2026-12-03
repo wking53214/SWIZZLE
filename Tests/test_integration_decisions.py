@@ -43,10 +43,15 @@ class TestDecisionPolicy:
         assert len(high_approvable) == 0
 
     def test_should_auto_approve_low_risk(self):
-        """Verify low-risk decisions are auto-approvable."""
+        """Verify low-risk decisions are auto-approvable only when the policy opts in."""
         policy = DecisionPolicy()
 
-        assert policy.should_auto_approve(
+        assert not policy.should_auto_approve(
+            DecisionType.APPLY_FILTER_PATTERN,
+            RiskLevel.LOW,
+            0.90,  # Above 0.85 threshold
+        )
+        assert DecisionPolicy(allow_auto_apply=True).should_auto_approve(
             DecisionType.APPLY_FILTER_PATTERN,
             RiskLevel.LOW,
             0.90,  # Above 0.85 threshold
@@ -186,7 +191,7 @@ class TestDecisionEngine:
         assert decision.risk_level == RiskLevel.LOW
 
     def test_make_decision_auto_approves_low_risk(self):
-        """Verify low-risk decisions are auto-approved."""
+        """Verify low-risk decisions wait for a human by default."""
         reset_decision_engine()
         engine = get_decision_engine()
 
@@ -199,8 +204,8 @@ class TestDecisionEngine:
 
         decision = engine.make_decision(event)
         assert decision is not None
-        assert decision.approved
-        assert decision.approval_reason == "Auto-approved by policy"
+        assert not decision.approved
+        assert decision in engine.pending_review()
 
     def test_make_decision_does_not_auto_approve_high_risk(self):
         """Verify high-risk decisions are not auto-approved."""
@@ -234,6 +239,8 @@ class TestDecisionEngine:
 
         decision = engine.make_decision(event)
         assert decision is not None
+        assert not decision.executed
+        assert engine.approve_decision(decision.id, approved_by="reviewer")
         assert decision.executed
 
         # Verify the case was added to the catalog
@@ -322,9 +329,10 @@ class TestDecisionEngine:
         report = engine.get_execution_report()
 
         assert report["total_decisions"] == 2
-        assert report["auto_approved"] == 2
-        # Both should execute as they're low-risk
-        assert report["executed"] >= 1
+        assert report["auto_approved"] == 0
+        # Neither executes until a human approves it
+        assert report["executed"] == 0
+        assert report["pending_review"] == 2
 
 
 class TestEventEvaluator:
@@ -356,7 +364,7 @@ class TestEventEvaluator:
         # Stats should show decision was made
         stats = evaluator.get_stats()
         assert stats["decisions_made"] >= 1
-        assert stats["decisions_auto_approved"] >= 1
+        assert stats["decisions_auto_approved"] == 0
 
     def test_multiple_events_create_decisions(self):
         """Verify multiple events create multiple decisions."""
@@ -377,7 +385,7 @@ class TestEventEvaluator:
 
         stats = evaluator.get_stats()
         assert stats["decisions_made"] == 3
-        assert stats["decisions_auto_approved"] == 3
+        assert stats["decisions_auto_approved"] == 0
 
 
 class TestDecisionTypes:
