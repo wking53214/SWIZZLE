@@ -48,6 +48,16 @@ class RemovalTest:
                 except Exception:
                     results[prop.value] = PropertyResult.UNKNOWN.value
         failed = [k for k, v in results.items() if v == PropertyResult.FAILED.value]
+        # A property nobody checked, or whose check broke, is not evidence of preservation: it keeps the
+        # result from PASSED. Only NOT_APPLICABLE, stated by a checker, may stand beside PASSED.
+        unresolved = [k for k, v in results.items()
+                      if v not in (PropertyResult.PASSED.value, PropertyResult.FAILED.value,
+                                   PropertyResult.NOT_APPLICABLE.value)]
         any_passed = any(v == PropertyResult.PASSED.value for v in results.values())
-        overall = "FAILED" if failed else ("PASSED" if any_passed else "UNKNOWN")
-        return RemovalTestResult(self.proposal_id, results, overall)
+        if failed:
+            overall = "FAILED"
+        elif unresolved or not any_passed:
+            overall = "UNKNOWN"
+        else:
+            overall = "PASSED"
+        return RemovalTestResult(self.proposal_id, results, overall, details={"unresolved": unresolved})
