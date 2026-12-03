@@ -177,7 +177,8 @@ def test_the_tested_set_is_described_as_what_this_repository_tested_not_as_the_s
     pins = re.findall(r"ref: [0-9a-f]{40}\s+# (.*)", workflow)
     assert len(pins) == 3
     for comment in pins:
-        # the three siblings are held to the stack pins (CNS contracts/warden-stack.json), not to a set this repository tested alone
+        # the three siblings are held to the stack pins (CNS contracts/warden-stack.json),
+        # not to a set this repository tested on its own
         assert sentence in comment or "pin in CNS contracts/warden-stack.json" in comment, comment
     assert "the `stack` job in the CNS repository" in workflow
 
