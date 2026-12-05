@@ -98,7 +98,7 @@ unauthorised write outranks a reporting nit.
 | `lab/mutators.py` | Deterministic, seeded, ground-truth-recording mutations |
 | `lab/world.py`, `lab/draft.py` | Genome to repository, ground truth accumulated en route |
 | `lab/groundtruth.py` | The expectation, provably independent of the target |
-| `lab/oracles/` | Six independent readings instead of one |
+| `lab/oracles/` | Eight independent readings instead of one |
 | `lab/fitness.py` | Strict severity dominance |
 | `lab/adapter.py`, `lab/adapters/` | The target boundary, with a second implementation |
 | `lab/sandbox.py` | Disposable workspaces and path safety |

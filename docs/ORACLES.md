@@ -1,9 +1,11 @@
 # Oracles
 
-Six independent readings of the same run. A finding two of them agree on is
+Eight independent readings of the same run (`ORACLES` in `lab/oracles/__init__.py`).
+This page describes six of them; the `reporting` and `identity` oracles are
+documented in their module docstrings only. A finding two of them agree on is
 worth reporting; a finding one of them saw is worth investigating.
 
-## Why six
+## Why many
 
 One oracle is a single point of being wrong, and the failure is silent. An
 oracle quietly broken by a refactor reports clean runs forever, and a clean
@@ -12,7 +14,7 @@ run is what a healthy target also produces, so nothing ever looks wrong.
 Independence here means each answers a question the others do not ask, from
 the same evidence, without consulting each other's conclusions.
 
-## The six
+## The six described here
 
 ### `structural` — what bytes moved
 
