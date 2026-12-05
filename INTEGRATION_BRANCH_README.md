@@ -6,6 +6,8 @@
 
 This branch implements **6 bidirectional integration bridges** between Swizzle and Ghost Tools, enabling comprehensive information flow that was previously one-directional.
 
+**Status of the bridges.** The six bridges are library code in `swizzle/integration/` (24 modules). No `swizzle` command and nothing else under `swizzle/` calls them; only their own tests do. The Ghost side was removed (see below), so nothing reads the bundles this code writes. The "Now" list below describes what the code is built to do when a caller runs it, not a data flow that runs in the current tools. The root `README.md` does not claim these bridges.
+
 Previously:
 - Swizzle tested Ghost Tools but findings didn't feed back
 - No shared model of constraints or invariants
