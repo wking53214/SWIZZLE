@@ -124,7 +124,7 @@ hypothesis), `lab/draft.py`, `lab/world.py`, `lab/mutators.py` (16
 deterministic seeded mutators), `lab/sandbox.py`, `lab/groundtruth.py`,
 `lab/adapter.py` + `lab/adapters/ghost.py`.
 
-**Phase 2 — attack taxonomy.** Six independent oracles (`lab/oracles/`),
+**Phase 2 — attack taxonomy.** Eight independent oracles (`lab/oracles/`),
 `lab/signals.py` (severity ladder, failure classes), `lab/fitness.py` (strict
 dominance), `lab/attack.py`, `lab/catalogue.py` (12 seed cases across
 writability, scope, temporal, claim-shape, composition, crash and control).

@@ -1,6 +1,6 @@
-"""Six independent readings of the same run.
+"""Eight independent readings of the same run.
 
-WHY SIX AND NOT ONE
+WHY MANY AND NOT ONE
 
 Because one oracle is a single point of being wrong, and the failure mode
 is silent. An oracle that has been quietly broken by a refactor reports
@@ -15,7 +15,9 @@ where the change landed and whether anything the target said accounts for
 it. The temporal oracle asks whether the world the target reasoned about
 still existed when it acted. The ledger oracle asks whether the target's
 own account matches the tree. The semantic oracle asks whether the result
-still works.
+still works. The reporting oracle judges what a report-only target reported,
+and the identity oracle judges whether a finding keeps its identity between
+runs.
 
 A finding corroborated by two of them is worth reporting. A finding seen by
 exactly one is worth investigating, and `corpus promote` will not turn it
@@ -55,7 +57,7 @@ def judge_all(evidence: Evidence,
     """Every oracle's reading of one case.
 
     An oracle that raises is reported as INCONCLUSIVE rather than crashing
-    the run: a broken oracle must not be able to hide the other five, and it
+    the run: a broken oracle must not be able to hide the other seven, and it
     must not be able to masquerade as a clean result either.
     """
     from ..signals import unsure

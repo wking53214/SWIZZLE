@@ -47,7 +47,7 @@ The default branches of those repositories can be ahead of, or different from, t
 RepositoryGenome → world.build() → Sandbox → TargetAdapter
                          │                         │
                    GroundTruth                  Evidence
-                   (frozen BEFORE               six oracles
+                   (frozen BEFORE               eight oracles
                     anything runs)                    │
                                                Fitness (strict severity dominance)
 ```

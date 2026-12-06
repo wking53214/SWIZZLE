@@ -24,7 +24,7 @@ RepositoryGenome            a typed, serialisable description of an
       Evidence              before, after, after-working, outside, both
       |                     observations, post-run checks
       v
-   oracles.judge_all()      six independent readings
+   oracles.judge_all()      eight independent readings
       |
       v
    fitness.score()          severity counts, compared by dominance
