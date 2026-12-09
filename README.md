@@ -1,5 +1,20 @@
 # SWIZZLE
 
+**Contents**
+
+- [What this is](#what-this-is)
+- [How to install and run](#how-to-install-and-run)
+- [What to expect, the eight oracles, and what the CLI reaches](#what-to-expect-the-eight-oracles-and-what-the-cli-reaches)
+- [1. Pipeline Position & Role](#1-pipeline-position--role)
+- [2. Full System Scope & Architectural Depth](#2-full-system-scope--architectural-depth)
+- [2b. Optional CNS connection](#2b-optional-cns-connection)
+- [3. What It Does NOT Do / Non-Goals](#3-what-it-does-not-do--non-goals)
+- [3b. Role in the authority matrix, and failure behavior](#3b-role-in-the-authority-matrix-and-failure-behavior)
+- [4. Brutally Honest Current Status & Gaps](#4-brutally-honest-current-status--gaps)
+- [5. Core Invariants & Guarantees](#5-core-invariants--guarantees)
+- [6. Inputs, Outputs & Type Contracts](#6-inputs-outputs--type-contracts)
+- [7. Stack Integration Topology](#7-stack-integration-topology)
+
 ## What this is
 
 SWIZZLE builds small repositories in which a tool that changes code is likely to get something wrong, and then checks, independently of the tool, whether it did. The main target is [`ghost_tools`](https://github.com/wking53214/ghost_tools) (a scanner); `swizzle governor` also attacks Warden, the program that decides whether a change is accepted. It is alpha software written and maintained by one person.
@@ -38,6 +53,14 @@ swizzle governor --warden ../WARDEN
 ```
 
 The default branches of those repositories can be ahead of, or different from, the commits CI tests (see "What works"). Without the checkouts the tests that need them skip, including the four `report` cases that failed before `32885a9` (see "What does not work, and what is not proven").
+
+## What to expect, the eight oracles, and what the CLI reaches
+
+Without the sibling checkouts (the three variables unset), `swizzle prove` prints `12 of 12 proofs hold.` and exits 0 (run 2026-12-09). The tests that need ghost_tools, ASSAY or WARDEN skip instead of failing, so `python -m pytest` still exits 0. With the siblings checked out at CI's pins and the variables set, nothing skips.
+
+The eight oracles (`ORACLES` in `swizzle/lab/oracles/__init__.py`, each judging the same evidence on its own): `structural` (what bytes moved), `expectation` (what ground truth authorised), `reporting` (what a report-only target reported), `scope` (where the change landed), `temporal` (whether the world still existed when the target acted), `ledger` (whether the target's account matches the tree), `identity` (whether a finding keeps its identity between runs), `semantic` (whether the result still works). `docs/ORACLES.md` describes six of them.
+
+Reached by the CLI: every command listed in section 2 (`swizzle/cli.py` and `swizzle/lab/`), `swizzle/governor/`, and `swizzle/wizzle/` through `swizzle verify`. Library code that no `swizzle` command and nothing else under `swizzle/` imports (checked 2026-12-09; only tests and `continuous_improvement_demo.py` call it): `swizzle/integration/` (the bridges, plus the arbiter and loop orchestrator named in section 2) and `swizzle/production/`. `swizzle loop` is the lab's convergence loop in `swizzle/lab/`, not the orchestrator in `swizzle/integration/`.
 
 ## 1. Pipeline Position & Role
 
