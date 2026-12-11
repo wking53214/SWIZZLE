@@ -231,11 +231,7 @@ CLI & Invocation
 - `export_output()` - materialize results
 
 ### 2. Oracle Pattern
-All oracles inherit from `OracleLogic` and implement:
-- `judge(evidence: Evidence) → Sequence[Signal]` - pure function evaluation
-- Metadata: name, category (invariant, behavior, performance, etc.), domain
-
-16 oracle implementations across 7 categories + composable profiles.
+Each oracle is a module-level `judge(evidence: Evidence) → Sequence[Signal]` function, registered in `ORACLES` in `swizzle/lab/oracles/__init__.py`. The class library this section used to describe (`OracleLogic` and 16 oracle classes in `swizzle/lab/oracles/library.py`) was removed on 2026-12-02 (`041c70d`).
 
 ### 3. Event-Driven Integration
 `EventBus` pub/sub for decoupled communication:
