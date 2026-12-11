@@ -13,6 +13,7 @@ under the first version that contains it.
 
 ### Changed
 
+- CI tested set: WARDEN moves from `6e1d02b9544c0fa96b41612f7edb9e9a4cc2b576` to `249966e0e30d610f770516cb9dfa4462d9f834ea` (the merge commit of Warden PR #98, opt-in `record_mac`; still 1.0.0, CNS `v4.4.0`), the Warden JUDGE and WATCHER_MCU test against, in `.github/workflows/tests.yml`, `README.md`, `docs/IMPLEMENTATION_STATUS.md` and the exact ref asserted by `Tests/test_ci_config.py`.
 - CNS pin `v4.1.0` -> `v4.2.0` (`670246fe5006ae15757f90e48350f57b53c56414`) in the `cns` extra, CI, the install hints, the docs and the tests that hold them; 4.2.0 adds only the optional `Evidence.edit_sources` field, which nothing here reads. No version change, no code change other than the install-hint text.
 - CI tested set: WARDEN moves from 0.16.6 (`986f1d6ab1e103888a8b8a1c07706d4321dbc9c8`) to 1.0.0 (tag `v1.0.0`, `0339c09a69497be2d2fc34d71872c8c8616c6668`) in `.github/workflows/tests.yml`, `README.md`, `docs/IMPLEMENTATION_STATUS.md` and `Tests/test_ci_config.py`.
 
