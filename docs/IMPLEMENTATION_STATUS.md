@@ -12,7 +12,7 @@ Header refreshed for SWIZZLE 0.8.8 on 2026-10-24. What is re-measured and what i
   result (25 cases, 25 usable, 0 broken runs, 0 critical; 8 HIGH, 2 LOW, 15 pass). Nothing re-runs them on a schedule.
 - **What CI tests today** is the stack pins in CNS `contracts/warden-stack.json`: ghost_tools
   `09612f9f384ad9a0c1db5115264b1bfc9e64369b` (1.11.0), ASSAY `f16c2ecd4adeeaefb2bd84d7dbe842efafcfdc1c` (0.11.10) and
-  Warden `6e1d02b9544c0fa96b41612f7edb9e9a4cc2b576` (1.0.0, requires CNS v4.4.0; the `v1.0.0` tag is a different, earlier commit). Until 2026-12-02 this was the last set this repository's CI tested on its own (ghost_tools `99f0e3c`, ASSAY `4da9641`, Warden `26d8128`); see `.github/workflows/tests.yml`. They move when the stack pins move; the whole-stack check is the `stack` job in the CNS repository.
+  Warden `249966e0e30d610f770516cb9dfa4462d9f834ea` (1.0.0, requires CNS v4.4.0; the `v1.0.0` tag is a different, earlier commit; moved here on 2026-12-11 from `6e1d02b`, the Warden pin JUDGE names, which CNS #214 carries into the stack manifest). Until 2026-12-02 this was the last set this repository's CI tested on its own (ghost_tools `99f0e3c`, ASSAY `4da9641`, Warden `26d8128`); see `.github/workflows/tests.yml`. They move when the stack pins move; the whole-stack check is the `stack` job in the CNS repository.
 
 The Ghost measurements below are **dated 2026-10-21**: the SWIZZLE 0.8.5 code (the commit before its version bump, which
 changes only the version string and the changelog) measured with `GHOST_TOOLS` at ghost_tools
