@@ -123,8 +123,8 @@ def test_the_tested_set_is_the_current_known_good_one():
     """Guards against the pins silently sliding back to a Warden that predates the SWIZZLE --contract check."""
     job = _job("tests")
     assert _pin_versions(job) == {"ghost_tools": "1.11.0", "ASSAY": "0.11.10", "WARDEN": "1.2.0"}
-    assert "ref: 359e433b24e2d4bace6a00765c99bfcdf42b9cbe" in job
-    assert "ref: 09612f9f384ad9a0c1db5115264b1bfc9e64369b" in job
+    assert "ref: 2911c4719c6559ef341c0613d1abdbcda4d88494" in job
+    assert "ref: 2a550dd47627b84211b68e6b80f895d485361a7a" in job
     assert "ref: f16c2ecd4adeeaefb2bd84d7dbe842efafcfdc1c" in job
 
 
