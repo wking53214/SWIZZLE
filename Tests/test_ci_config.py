@@ -75,7 +75,7 @@ def test_static_gates_are_run():
 def test_the_cns_extra_is_pinned_to_the_v4_0_0_tag():
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     (requirement,) = data["project"]["optional-dependencies"]["cns"]
-    assert re.search(r"CNS\.git@v4\.4\.0$", requirement), requirement
+    assert re.search(r"CNS\.git@v4\.5\.1$", requirement), requirement
 
 
 def test_readme_does_not_hard_code_a_pass_count():
@@ -123,8 +123,8 @@ def test_the_tested_set_is_the_current_known_good_one():
     """Guards against the pins silently sliding back to a Warden that predates the SWIZZLE --contract check."""
     job = _job("tests")
     assert _pin_versions(job) == {"ghost_tools": "1.11.0", "ASSAY": "0.11.10", "WARDEN": "1.2.0"}
-    assert "ref: cfb7c7270eca2c2a2e74c4c53f272361a416cf26" in job
-    assert "ref: 09612f9f384ad9a0c1db5115264b1bfc9e64369b" in job
+    assert "ref: 2911c4719c6559ef341c0613d1abdbcda4d88494" in job
+    assert "ref: 2a550dd47627b84211b68e6b80f895d485361a7a" in job
     assert "ref: f16c2ecd4adeeaefb2bd84d7dbe842efafcfdc1c" in job
 
 

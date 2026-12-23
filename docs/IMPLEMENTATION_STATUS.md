@@ -11,8 +11,8 @@ Header refreshed for SWIZZLE 0.8.8 on 2026-10-24. What is re-measured and what i
   ASSAY 0.11.2 and Warden 0.13.7), plus one spot check on 2026-10-22 against ghost_tools 1.10.6 that gave the same
   result (25 cases, 25 usable, 0 broken runs, 0 critical; 8 HIGH, 2 LOW, 15 pass). Nothing re-runs them on a schedule.
 - **What CI tests today** is the stack pins in CNS `contracts/warden-stack.json`: ghost_tools
-  `09612f9f384ad9a0c1db5115264b1bfc9e64369b` (1.11.0), ASSAY `f16c2ecd4adeeaefb2bd84d7dbe842efafcfdc1c` (0.11.10) and
-  Warden `cfb7c7270eca2c2a2e74c4c53f272361a416cf26` (1.2.0, requires CNS v4.4.0; this is the commit of the `v1.2.0` tag; moved here on 2026-12-21 from `2a0de6d` (1.1.0, which had moved from `249966e` on 2026-12-14, which had moved from `6e1d02b` on 2026-12-11), the Warden pin JUDGE names, which CNS carries into the stack manifest). Until 2026-12-02 this was the last set this repository's CI tested on its own (ghost_tools `99f0e3c`, ASSAY `4da9641`, Warden `26d8128`); see `.github/workflows/tests.yml`. They move when the stack pins move; the whole-stack check is the `stack` job in the CNS repository.
+  `2a550dd47627b84211b68e6b80f895d485361a7a` (1.11.0), ASSAY `f16c2ecd4adeeaefb2bd84d7dbe842efafcfdc1c` (0.11.10) and
+  Warden `2911c4719c6559ef341c0613d1abdbcda4d88494` (1.2.0, requires CNS v4.5.1; this is three commits after the `v1.2.0` tag; moved here on 2026-12-23 from `cfb7c72`, the tag's commit, which had moved on 2026-12-21 from `2a0de6d` (1.1.0, which had moved from `249966e` on 2026-12-14, which had moved from `6e1d02b` on 2026-12-11), the Warden pin JUDGE names, which CNS carries into the stack manifest). Until 2026-12-02 this was the last set this repository's CI tested on its own (ghost_tools `99f0e3c`, ASSAY `4da9641`, Warden `26d8128`); see `.github/workflows/tests.yml`. They move when the stack pins move; the whole-stack check is the `stack` job in the CNS repository.
 
 The Ghost measurements below are **dated 2026-10-21**: the SWIZZLE 0.8.5 code (the commit before its version bump, which
 changes only the version string and the changelog) measured with `GHOST_TOOLS` at ghost_tools
