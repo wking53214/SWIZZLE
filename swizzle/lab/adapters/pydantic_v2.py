@@ -293,7 +293,10 @@ def _apply_pydantic_v2_migrations(root: Path) -> list:
             continue
 
         try:
-            content = pyfile.read_text(encoding="utf-8", errors="ignore")
+            # Strict on purpose. The file is written back, so a byte dropped while
+            # reading would be a byte deleted from the file: leave it alone instead.
+            content = pyfile.read_text(encoding="utf-8")
+            newline = "\r\n" if b"\r\n" in pyfile.read_bytes() else "\n"
         except (OSError, UnicodeDecodeError):
             continue
 
@@ -314,7 +317,7 @@ def _apply_pydantic_v2_migrations(root: Path) -> list:
         if modified_content != original_content:
             # Wrap transformed sections with markers
             modified_content = _add_migration_markers(original_content, modified_content)
-            pyfile.write_text(modified_content, encoding="utf-8")
+            pyfile.write_text(modified_content, encoding="utf-8", newline=newline)
             transformed.append(str(pyfile.relative_to(root)))
 
     return transformed
@@ -433,11 +436,10 @@ def _snapshot_python_files(root: Path) -> Dict[str, str]:
             continue
 
         try:
-            content = pyfile.read_text(encoding="utf-8", errors="ignore")
-            hash_val = hashlib.sha256(content.encode()).hexdigest()
-            snapshot[str(pyfile.relative_to(root))] = hash_val
-        except (OSError, UnicodeDecodeError):
-            pass
+            digest = hashlib.sha256(pyfile.read_bytes()).hexdigest()
+        except OSError:
+            digest = "unreadable"
+        snapshot[str(pyfile.relative_to(root))] = digest
 
     return snapshot
 
