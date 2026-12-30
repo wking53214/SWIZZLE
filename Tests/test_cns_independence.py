@@ -21,9 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BLOCK = "import sys; sys.modules['cns'] = None; sys.modules['cns.gate'] = None; "
 BLOCK += "sys.modules['cns.attack'] = None\n"
 
-#: The v4.5.1 tag spelling, the one every repository in the circuit uses (the commit it points at is in the comment).
-EXTRA = ('cns = ["cns @ git+https://github.com/wking53214/CNS.git@v4.5.1"]'
-         '  # v4.5.1 = 37e336a9ce82f34c26e4e4d7d9ae9666596b5604')
+#: The v5.0.0 tag spelling, the one every repository in the circuit uses (the commit it points at is in the comment).
+EXTRA = ('cns = ["cns @ git+https://github.com/wking53214/CNS.git@v5.0.0"]'
+         '  # v5.0.0 = 728eda653956865dd3032104d355780191fae8de')
 
 
 def _run(code: str) -> subprocess.CompletedProcess[str]:
@@ -128,7 +128,7 @@ def test_the_cns_extra_is_pinned_to_the_v4_0_0_tag():
     assert EXTRA in text.splitlines()
     (spec,) = _pyproject()["project"]["optional-dependencies"]["cns"]
     assert re.fullmatch(
-        r"cns @ git\+https://github\.com/wking53214/CNS\.git@v4\.5\.1", spec
+        r"cns @ git\+https://github\.com/wking53214/CNS\.git@v5\.0\.0", spec
     ), spec
 
 
