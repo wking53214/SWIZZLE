@@ -37,9 +37,12 @@ def test_metadata_is_complete(name):
 
 @pytest.mark.parametrize("name", sorted(REGISTRY))
 def test_it_applies_without_raising(name):
+    import copy
     import random
     draft = _draft()
+    before = copy.deepcopy(vars(draft))
     mutators.get(name).apply(draft, _params(name), random.Random(0))
+    assert vars(draft) != before, "%s ran and changed nothing" % name
 
 
 @pytest.mark.parametrize("name", sorted(REGISTRY))
