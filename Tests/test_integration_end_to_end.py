@@ -483,14 +483,20 @@ class TestIntegrationPerformance:
     """Test: Integration operations stay fast."""
 
     def test_orchestrator_export_performance(self, benchmark, tmp_path):
-        """Orchestrator.export_all() should complete in < 100ms."""
+        """Times export_all() and checks what it wrote. No time limit is enforced."""
         orch = IntegrationOrchestrator(tmp_path / "perf_test")
         benchmark(orch.export_all)
+        for name in ("invariants", "mutations", "performance", "feedback"):
+            assert json.loads((tmp_path / "perf_test" / f"{name}.json").read_text())
 
     def test_invariant_export_performance(self, benchmark):
-        """Invariant export should complete in < 50ms."""
-        benchmark(DEFAULT_INVARIANTS.to_json)
+        """Times the invariant export and checks it. No time limit is enforced."""
+        exported = json.loads(benchmark(DEFAULT_INVARIANTS.to_json))
+        assert exported["invariants"]
+        assert set(exported["invariants"]) == set(DEFAULT_INVARIANTS.invariants)
 
     def test_mutation_export_performance(self, benchmark):
-        """Mutation export should complete in < 50ms."""
-        benchmark(DEFAULT_MUTATION_CATALOG.export_for_ghost_mutation_suite)
+        """Times the mutation export and checks it. No time limit is enforced."""
+        exported = json.loads(benchmark(DEFAULT_MUTATION_CATALOG.export_for_ghost_mutation_suite))
+        assert exported
+        assert set(exported) == set(DEFAULT_MUTATION_CATALOG.cases)

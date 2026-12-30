@@ -81,18 +81,22 @@ def test_the_world_is_no_longer_built_without_its_mutation():
 def test_every_phase_the_builder_carries_out_still_builds(phase):
     """The repair must not close the builder it guards. A refusal that
     caught real phases would be a worse defect than the one it fixed."""
-    world.build(_with_phase(phase), DIALECT)
+    genome = _with_phase(phase)
+    draft = world.build(genome, DIALECT)
+    unmutated = world.build(lab_cases.simple(mutations=()), DIALECT)
+    assert (draft.files, draft.history) != (unmutated.files, unmutated.history)
 
 
 def test_a_case_with_no_mutations_at_all_builds():
-    world.build(lab_cases.simple(mutations=()), DIALECT)
+    assert world.build(lab_cases.simple(mutations=()), DIALECT).files
 
 
 def test_the_whole_catalogue_still_builds():
-    """Twenty-six cases, none of which may have become unaskable."""
+    """Every case, and none of them may have become unaskable."""
     from swizzle.lab import catalogue
+    assert len(catalogue.CATALOGUE) >= 25
     for genome in catalogue.CATALOGUE:
-        world.build(genome, DIALECT)
+        assert world.build(genome, DIALECT).files, genome.name
 
 
 def test_the_phase_is_still_expressible():

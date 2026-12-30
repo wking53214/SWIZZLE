@@ -32,9 +32,10 @@ def test_names_are_unique_and_addressable():
 @pytest.mark.parametrize("warp", WARPS, ids=lambda w: w.name)
 def test_every_file_parses(warp):
     """A fixture that will not parse measures the parser, not the detector."""
-    for relative, contents in warp.files.items():
-        if relative.endswith(".py"):
-            ast.parse(contents)
+    modules = {path: text for path, text in warp.files.items() if path.endswith(".py")}
+    assert modules, "no Python file, so nothing here was parsed"
+    for contents in modules.values():
+        ast.parse(contents)
 
 
 DECOYS = [w for w in WARPS if w.is_decoy]

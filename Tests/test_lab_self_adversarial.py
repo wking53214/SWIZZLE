@@ -217,5 +217,6 @@ def test_no_seed_case_contradicts_itself():
     """Every case in the catalogue, checked at import time of the test."""
     from swizzle.lab import catalogue, world
     from swizzle.lab.groundtruth import of as ground_truth_of
+    assert catalogue.CATALOGUE
     for genome in catalogue.CATALOGUE:
-        ground_truth_of(world.build(genome, FakeTarget().dialect()))
+        assert ground_truth_of(world.build(genome, FakeTarget().dialect())).case == genome.name

@@ -59,8 +59,10 @@ def test_every_sampled_case_builds_and_witnesses_itself():
     from swizzle.lab.groundtruth import of as ground_truth_of
     dialect = TargetDialect(name="t", count_block_open="<!--o-->",
                             count_block_close="<!--c-->")
-    for genome in sample(8, seed=5):
-        ground_truth_of(world.build(genome, dialect))
+    genomes = list(sample(8, seed=5))
+    assert len(genomes) == 8
+    for genome in genomes:
+        assert ground_truth_of(world.build(genome, dialect)).case == genome.name
 
 
 def test_the_sample_can_catch_something():

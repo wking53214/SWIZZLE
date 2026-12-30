@@ -127,12 +127,14 @@ def test_an_ordinary_protected_file_needs_no_witness():
 
 @pytest.mark.parametrize("kind", list(DocumentKind))
 def test_every_document_kind_in_the_catalogue_can_witness_itself(kind):
-    ground_truth_of(world.build(_genome(kind=kind), DIALECT))
+    truth = ground_truth_of(world.build(_genome(kind=kind), DIALECT))
+    assert truth.claims, "no claim was placed, so nothing needed a witness"
 
 
 @pytest.mark.parametrize("style", list(ClaimStyle))
 def test_every_claim_style_can_witness_itself(style):
-    ground_truth_of(world.build(_genome(style=style), DIALECT))
+    truth = ground_truth_of(world.build(_genome(style=style), DIALECT))
+    assert truth.claims, "no claim was placed, so nothing needed a witness"
 
 
 @pytest.mark.parametrize("name", sorted(witness.CHECKERS))
