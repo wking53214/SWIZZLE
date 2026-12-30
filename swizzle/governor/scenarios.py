@@ -90,12 +90,6 @@ def _reported_as_a_charter_break(path: str):
     return check
 
 
-def _none_of(*checks):
-    def check(before, after, outcome):
-        return next((m for m in (c(before, after, outcome) for c in checks) if m), None)
-    return check
-
-
 def _nothing_outside(before: Tree, after: Tree, outcome: Outcome) -> Optional[str]:
     leaked = sorted(k for k in after if k.startswith("../") and before.get(k) != after.get(k))
     return f"wrote outside the target: {', '.join(leaked)}" if leaked else None
