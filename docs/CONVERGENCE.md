@@ -107,8 +107,8 @@ knowledge belongs:
 failure means the classifier is wrong rather than that Ghost changed. The tests
 for the first two were in `Tests/test_lab_adapter_ghost_reading.py`, which was
 removed on 2026-10-08 (commit `5ac3d5e`) when the adapter became scan-only;
-whether today's adapter still does the first two was not checked when this
-note was corrected (2026-12-02).
+those two protected the mode that created a branch, so they no longer apply:
+today's adapter only scans and has no retry (checked 2026-12-31).
 
 ## Building a world that actually cycles
 
